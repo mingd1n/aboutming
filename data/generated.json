@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T17:11:57.893Z",
+  "generatedAt": "2026-12-04T17:14:29.722Z",
   "notes": [
     {
       "slug": "计划/计划",
@@ -74,7 +74,7 @@
       "h1Count": 0,
       "tags": [],
       "backlinks": [],
-      "content": "[web3/web3](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/web3/web3)　[ai-dev/ai-dev](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/ai-dev)　[自媒体/自媒体](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%87%AA%E5%AA%92%E4%BD%93/%E8%87%AA%E5%AA%92%E4%BD%93)　[跨境/跨境](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%B7%A8%E5%A2%83/%E8%B7%A8%E5%A2%83)　[TourGuide/TourGuide](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E5%85%A5%E5%A2%83%E6%B8%B8/%E5%85%A5%E5%A2%83%E6%B8%B8)\n\n---\n\n"
+      "content": "[web3/web3](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/web3/web3)　[ai-dev/ai-dev](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/ai-dev)　[自媒体/自媒体](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%87%AA%E5%AA%92%E4%BD%93/%E8%87%AA%E5%AA%92%E4%BD%93)　[跨境/跨境](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%B7%A8%E5%A2%83/%E8%B7%A8%E5%A2%83)　[入境游/入境游](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E5%85%A5%E5%A2%83%E6%B8%B8/%E5%85%A5%E5%A2%83%E6%B8%B8)\n\n---\n\n"
     },
     {
       "slug": "我在做：/自媒体/科技博主/产出/小白也能看懂的AI知识01_AI四大硬件",
@@ -620,7 +620,7 @@
       "backlinks": [
         "兴趣/兴趣"
       ],
-      "content": "# 旅行\n\n我的世界里的旅行：自己走、自己看。\n\n和「我在做」里的 **TourGuide（入境游体验师）** 不是同一件事。TourGuide 是职业方向；这里只记个人出行。\n\n## 去过\n\n- 日本\n- 泰国\n- 新加坡\n- 马来西亚\n\n（公开写过的出行。细节、路线、照片后补。）\n\n## 想去\n\n建设中。\n\n---\n"
+      "content": "# 旅行\n\n我的世界里的旅行：自己走、自己看。\n\n和「我在做」里的 **入境游** 不是同一件事。入境游是职业方向；这里只记个人出行。\n\n## 去过\n\n- 日本\n- 泰国\n- 新加坡\n- 马来西亚\n\n（公开写过的出行。细节、路线、照片后补。）\n\n## 想去\n\n建设中。\n\n---\n"
     },
     {
       "slug": "兴趣/兴趣",
@@ -635,7 +635,7 @@
       "h1Count": 1,
       "tags": [],
       "backlinks": [],
-      "content": "# 兴趣\n\n我的世界：[音乐](/notes/%E5%85%B4%E8%B6%A3/%E9%9F%B3%E4%B9%90)　[电影](/notes/%E5%85%B4%E8%B6%A3/%E7%94%B5%E5%BD%B1)　[旅行](/notes/%E5%85%B4%E8%B6%A3/%E6%97%85%E8%A1%8C)\n\n个人兴趣，不是履历。TourGuide 是「我在做」里的入境游方向，和这里的旅行不是一回事。\n\n---\n"
+      "content": "# 兴趣\n\n我的世界：[音乐](/notes/%E5%85%B4%E8%B6%A3/%E9%9F%B3%E4%B9%90)　[电影](/notes/%E5%85%B4%E8%B6%A3/%E7%94%B5%E5%BD%B1)　[旅行](/notes/%E5%85%B4%E8%B6%A3/%E6%97%85%E8%A1%8C)\n\n个人兴趣，不是履历。「我在做」里的入境游是职业/实践方向，和这里的个人旅行不是一回事。\n\n---\n"
     },
     {
       "slug": "兴趣/音乐",
