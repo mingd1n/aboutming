@@ -1,6 +1,5 @@
-import Link from 'next/link';
+import HardwareCard from '@/components/HardwareCard';
 import { langFromParam, t, type Lang } from '@/lib/i18n';
-import { site } from '@/data/site';
 import { directions } from '@/data/directions';
 
 export default async function CareerPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -8,38 +7,37 @@ export default async function CareerPage({ params }: { params: Promise<{ lang: s
   const lang: Lang = langFromParam(raw);
 
   return (
-    <div className="max-w-5xl mx-auto px-6 md:px-10 pt-32 pb-24">
-      <div className="mb-12">
-        <span className="text-[11px] tracking-[0.3em] text-faint">CAREER</span>
-        <h1 className="text-4xl md:text-5xl font-semibold tracking-tight mt-3">{t(lang, 'career.title')}</h1>
-        <p className="mt-3 text-[13px] tracking-[0.2em] text-accent">{t(lang, 'career.sub')}</p>
-      </div>
+    <div className="max-w-5xl mx-auto px-5 md:px-8 pt-28 pb-20 space-y-10">
+      <header className="space-y-2 border-b border-line pb-6">
+        <span className="flex items-center gap-2 text-xs font-mono tracking-[0.18em] text-muted">
+          <span className="hw-led" aria-hidden />
+          MY PURSUITS
+        </span>
+        <h1 className="text-3xl md:text-4xl font-semibold tracking-tight text-fg">
+          {t(lang, 'career.title')}
+        </h1>
+      </header>
 
-      <div className="mb-14 p-6 border border-line/60 text-[13px] leading-relaxed text-muted">
-        {site.oneLiner[lang]}
-        <br />
-        {site.education[lang]}
-      </div>
-
-      <div className="grid md:grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-2 md:grid-cols-3 gap-4">
         {directions.map((d, i) => (
-          <Link
+          <HardwareCard
             key={d.id}
             href={`/${lang}/career/${d.href}`}
-            className="interactive-card group p-7 border border-line/70 flex flex-col gap-4"
+            delayMs={i * 45}
+            className="p-6 flex items-center justify-between gap-3 group"
           >
-            <div className="flex items-center justify-between">
-              <span className="w-10 h-10 rounded-full border border-line flex items-center justify-center text-[9px] tracking-[0.1em] font-semibold text-muted group-hover:border-accent group-hover:text-accent group-hover:scale-110 transition-all duration-500">
-                {d.mark}
-              </span>
-              <span className="flex items-center gap-3 text-[10px] tracking-[0.2em] text-faint tabular-nums">
+            <div className="space-y-1">
+              <span className="text-[11px] font-mono text-muted">
                 {String(i + 1).padStart(2, '0')}
-                <span className="group-hover:translate-x-1 transition-transform duration-500">→</span>
               </span>
+              <h2 className="text-xl font-semibold text-fg group-hover:text-accent transition-colors">
+                {d.title[lang]}
+              </h2>
             </div>
-            <h2 className="text-2xl font-semibold">{d.title[lang]}</h2>
-            <p className="text-[13px] text-muted">{d.short[lang]}</p>
-          </Link>
+            <span className="text-sm font-mono text-accent group-hover:translate-x-0.5 transition-transform">
+              ↗
+            </span>
+          </HardwareCard>
         ))}
       </div>
     </div>

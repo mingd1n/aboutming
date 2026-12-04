@@ -60,3 +60,8 @@ pnpm-debug.log*
 .idea/
 .vercel
 .env*
+
+# Private source artwork and testing output. Published files live in public/media/wallpaper.
+/materials/wallpaper-kit/
+/materials/wallpaper-backup/
+/.playwright-mcp/

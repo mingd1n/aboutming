@@ -1,38 +1,62 @@
-import Link from 'next/link';
-import WorldAbout from './WorldAbout';
+import HardwareCard from './HardwareCard';
 import { worldItems } from '@/data/world';
-import { noteBySlug, notePath } from '@/lib/content';
+import { notePath } from '@/lib/content';
 import { t, type Lang } from '@/lib/i18n';
-import { renderNoteHTML } from '@/lib/markdown';
 
-export default function WorldContent({ lang, headingLevel = 3 }: { lang: Lang; headingLevel?: 2 | 3 }) {
-  const goals = noteBySlug('兴趣/我的目标');
-  const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const CITY_SHOTS = ['night-01', 'day-01', 'day-02', 'night-02', 'night-03'] as const;
 
+export default function WorldContent({ lang }: { lang: Lang }) {
   return (
-    <div className="flex flex-col gap-10">
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-        {worldItems.map((item) => {
-          const note = noteBySlug(item.slug);
-          return (
-            <Link key={item.id} href={notePath(lang, item.slug)} className="h-card">
-              <Heading className="text-lg font-semibold">{item.title[lang]}</Heading>
-              <p>{item.blurb[lang]}</p>
-              <span className="go">{note && !note.isEmpty ? t(lang, 'common.read') : t(lang, 'common.building')} →</span>
-            </Link>
-          );
-        })}
+    <div className="space-y-10">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {worldItems.map((item, i) => (
+          <HardwareCard
+            key={item.id}
+            href={notePath(lang, item.slug)}
+            delayMs={i * 45}
+            className="px-4 py-4 flex items-center justify-between group"
+          >
+            <span className="text-base font-medium text-fg group-hover:text-accent transition-colors">
+              {item.title[lang]}
+            </span>
+            <span className="text-xs font-mono text-accent">↗</span>
+          </HardwareCard>
+        ))}
+        <HardwareCard
+          href="#photography"
+          delayMs={135}
+          className="px-4 py-4 flex items-center justify-between group"
+        >
+          <span className="text-base font-medium text-fg group-hover:text-accent transition-colors">
+            {t(lang, 'world.photo')}
+          </span>
+          <span className="text-xs font-mono text-accent">↓</span>
+        </HardwareCard>
       </div>
-      <section id="goals" className="world-goals">
-        <Heading className="world-subheading">{t(lang, 'world.goals')}</Heading>
-        {goals && !goals.isEmpty ? (
-          <div
-            className="prose-ming mt-4"
-            dangerouslySetInnerHTML={{ __html: renderNoteHTML(goals.content, goals.h1Count, lang) }}
-          />
-        ) : null}
+
+      <section id="photography" className="space-y-4 scroll-mt-24">
+        <div className="dir-section-head">
+          <span className="dir-section-label">{t(lang, 'world.photo')}</span>
+          <span className="dir-section-line" aria-hidden />
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+          {CITY_SHOTS.map((shot) => (
+            <div
+              key={shot}
+              id={`photography-${shot}`}
+              className="group relative aspect-[4/3] rounded-xl overflow-hidden border border-line scroll-mt-24"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`/media/city/${shot}.jpg`}
+                alt={shot}
+                loading="lazy"
+                className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              />
+            </div>
+          ))}
+        </div>
       </section>
-      <WorldAbout lang={lang} showAbout={false} headingLevel={headingLevel} />
     </div>
   );
 }

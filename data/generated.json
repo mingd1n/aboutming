@@ -74,7 +74,7 @@
       "h1Count": 0,
       "tags": [],
       "backlinks": [],
-      "content": "[web3/web3](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/web3/web3)　[ai-dev/ai-dev](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/ai-dev)　[自媒体/自媒体](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%87%AA%E5%AA%92%E4%BD%93/%E8%87%AA%E5%AA%92%E4%BD%93)　[跨境/跨境](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%B7%A8%E5%A2%83/%E8%B7%A8%E5%A2%83)　[TourGuide/TourGuide](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/TourGuide/TourGuide)\n\n---\n\n"
+      "content": "[web3/web3](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/web3/web3)　[ai-dev/ai-dev](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/ai-dev)　[自媒体/自媒体](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%87%AA%E5%AA%92%E4%BD%93/%E8%87%AA%E5%AA%92%E4%BD%93)　[跨境/跨境](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E8%B7%A8%E5%A2%83/%E8%B7%A8%E5%A2%83)　[TourGuide/TourGuide](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E5%85%A5%E5%A2%83%E6%B8%B8/%E5%85%A5%E5%A2%83%E6%B8%B8)\n\n---\n\n"
     },
     {
       "slug": "我在做：/自媒体/科技博主/产出/小白也能看懂的AI知识01_AI四大硬件",
@@ -197,10 +197,10 @@
       "content": "[学习路线](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/%E5%AD%A6%E4%B9%A0%E8%B7%AF%E7%BA%BF)\n\n---\n# 学习\n\n[计算机硬件基础](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/%E5%AD%A6%E4%B9%A0/%E8%AE%A1%E7%AE%97%E6%9C%BA%E7%A1%AC%E4%BB%B6%E5%9F%BA%E7%A1%80)    [系统和架构](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/%E5%AD%A6%E4%B9%A0/%E7%B3%BB%E7%BB%9F%E5%92%8C%E6%9E%B6%E6%9E%84)    [AI算力这一层](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/ai-dev/%E5%AD%A6%E4%B9%A0/AI%E7%AE%97%E5%8A%9B%E8%BF%99%E4%B8%80%E5%B1%82)\n \n# 产出\n\n<span class=\"todo-link\" title=\"未创建\">英语学习 App</span>   <span class=\"todo-link\" title=\"未创建\">广州摄影隐藏地点</span>   <span class=\"todo-link\" title=\"未创建\">中国城市性格</span>   <span class=\"todo-link\" title=\"未创建\">AI 量化交易</span>   <span class=\"todo-link\" title=\"未创建\">ai穿搭</span>   <span class=\"todo-link\" title=\"未创建\">马斯克帝国</span>\n\n---\n\n"
     },
     {
-      "slug": "我在做：/TourGuide/城市探索计划模板",
+      "slug": "我在做：/入境游/城市探索计划模板",
       "title": "城市探索计划模板",
       "date": "2026-07-27",
-      "source": "我在做：/TourGuide/城市探索计划模板.md",
+      "source": "我在做：/入境游/城市探索计划模板.md",
       "category": "doing",
       "direction": "tourguide",
       "tab": null,
@@ -209,15 +209,15 @@
       "h1Count": 1,
       "tags": [],
       "backlinks": [
-        "我在做：/TourGuide/TourGuide"
+        "我在做：/入境游/入境游"
       ],
       "content": "# 城市探索计划模板\n\n## 城市\n\n## 天数\n\n## 路线\n\n- [ ] Day 1：\n- [ ] Day 2：\n- [ ] Day 3：\n\n## 亮点\n\n## 注意事项\n\n---\n"
     },
     {
-      "slug": "我在做：/TourGuide/简历",
+      "slug": "我在做：/入境游/简历",
       "title": "简历",
       "date": "2026-03-02",
-      "source": "我在做：/TourGuide/简历.md",
+      "source": "我在做：/入境游/简历.md",
       "category": "doing",
       "direction": "tourguide",
       "tab": "resume",
@@ -229,10 +229,10 @@
       "content": "## 个人信息\n\n- **姓名**：丁铭 （Axel）          **城市**：广州（可覆盖深圳及整个大湾区）\n- **语言能力**：英语流利，可无障碍跨文化交流；会简单西班牙语\n- **可工作时间**：每周可提供 ≥2 天工作时间（不含周末），可灵活调整\n- **联系方式**：微信：DMdmding\n- **社交账号**：Instagram 摄影账号: https://www.instagram.com/mingslens_?igsh=eW9ndDl2Nm9hZXEy\n \n---\n## 求职意向\n\n**入境游体验师（Tour Host）**\n致力于成为外籍游客的「本地朋友」，通过深度体验与文化交流，传递广州、深圳及大湾区的独特魅力。\n\n---\n## 核心技能\n\n1. **跨文化沟通**：英语流利，曾为来自南美洲、欧洲、日本、菲律宾等多国游客提供导游服务，能精准化解文化差异，营造轻松友好的交流氛围。\n2. **本地深度洞察**：深耕广州、深圳多年，擅长挖掘小众景点地点、地道美食与特色体验，可根据游客偏好定制个性化行程。\n3. **行程规划能力**：具备丰富的行程设计经验，能高效整合交通、餐饮、景点等资源，打造流畅且充满惊喜的旅行体验。\n4. **视觉内容创作**：拥有专业级人像与旅拍能力，运营 Instagram 摄影账号，擅长用镜头捕捉城市故事与旅行瞬间，作品可作为行程亮点。\n---\n## 个人简介\n\n我是一名深耕广州及湾区的城市探索者与视觉创作者，凭借流利的英语和丰富的跨文化交流经验，致力于成为连接世界与大湾区的桥梁。我不仅熟悉这座城市的每一处烟火与惊喜，更擅长用镜头和故事，让外籍游客真正读懂中国，爱上中国\n\n---\n## 过往经历\n\n- **海外旅行经验**：曾游历日本、泰国、新加坡、马来西亚等国，熟悉国际旅行礼仪与游客需求，能更好地共情并满足外籍游客的旅行期待。\n- **摄影内容运营**：独立运营 Instagram 摄影账号，专注于城市风光与旅行人像创作，通过视觉内容展现广州、深圳的多元魅力，积累了一定的海外关注与互动。\n- **入境游导游经验**：多次为来自南美洲、欧洲、日本、菲律宾等多国游客提供广州、深圳深度游服务，涵盖历史文化探访、美食探店、城市漫步、小众探险等主题，获得游客一致好评，相关照片与视频: \n"
     },
     {
-      "slug": "我在做：/TourGuide/TourGuide",
-      "title": "TourGuide",
+      "slug": "我在做：/入境游/入境游",
+      "title": "入境游",
       "date": "2026-07-27",
-      "source": "我在做：/TourGuide/TourGuide.md",
+      "source": "我在做：/入境游/入境游.md",
       "category": "doing",
       "direction": "tourguide",
       "tab": null,
@@ -241,7 +241,7 @@
       "h1Count": 0,
       "tags": [],
       "backlinks": [],
-      "content": "　[城市探索计划模板](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/TourGuide/%E5%9F%8E%E5%B8%82%E6%8E%A2%E7%B4%A2%E8%AE%A1%E5%88%92%E6%A8%A1%E6%9D%BF)\n\n---\n"
+      "content": "　[城市探索计划模板](/notes/%E6%88%91%E5%9C%A8%E5%81%9A%EF%BC%9A/%E5%85%A5%E5%A2%83%E6%B8%B8/%E5%9F%8E%E5%B8%82%E6%8E%A2%E7%B4%A2%E8%AE%A1%E5%88%92%E6%A8%A1%E6%9D%BF)\n\n---\n"
     },
     {
       "slug": "我在做：/web3/实践/交易",
@@ -740,7 +740,7 @@
   "directions": {
     "tourguide": {
       "resume": [
-        "我在做：/TourGuide/简历"
+        "我在做：/入境游/简历"
       ],
       "learning": [],
       "output": []
@@ -837,5 +837,19 @@
       "learning": [],
       "output": []
     }
-  }
+  },
+  "mindEntries": [
+    {
+      "id": "mind-1",
+      "title": "加速主义",
+      "date": null,
+      "body": ""
+    },
+    {
+      "id": "mind-2",
+      "title": "用好AI",
+      "date": null,
+      "body": ""
+    }
+  ]
 }

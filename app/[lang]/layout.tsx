@@ -3,12 +3,10 @@ import { notFound } from 'next/navigation';
 import Script from 'next/script';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import Wallpaper from '@/components/Wallpaper';
+import SiteWallpaper from '@/components/SiteWallpaper';
 import { isLang, LANGS } from '@/lib/i18n';
 import '../globals.css';
-import '../interactions.css';
-import '../wallpaper.css';
-import '../home.css';
+import '../hardware.css';
 
 type LangParams = Promise<{ lang: string }>;
 
@@ -19,10 +17,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: LangParams }): Promise<Metadata> {
   const { lang } = await params;
   return {
-    title: 'Ming / Axel',
-    description: lang === 'en'
-      ? 'A visual operating system for one person'
-      : '丁铭（Axel）的个人站 —— 一个人的视觉操作系统。',
+    title: lang === 'en' ? 'Ming' : 'Ming · 丁铭',
+    description:
+      lang === 'en'
+        ? 'Ming — My Pursuits, My Interests, My Mind.'
+        : '丁铭（Ming）的个人网站 —— 我在做、我的兴趣与我的想法。',
     icons: { icon: '/favicon.svg' },
   };
 }
@@ -38,15 +37,15 @@ export default async function LangLayout({
   if (!isLang(lang)) notFound();
 
   return (
-    <html lang={lang} suppressHydrationWarning>
-      <body className="min-h-screen bg-bg text-fg antialiased">
+    <html lang={lang} className="dark" suppressHydrationWarning>
+      <body className="min-h-screen text-fg antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){var t;try{t=localStorage.getItem('theme');}catch{}document.documentElement.classList.toggle('dark',t==='dark'||(t!=='light'&&window.matchMedia('(prefers-color-scheme: dark)').matches));})();`}
+          {`(function(){var t;try{t=localStorage.getItem('theme');}catch{}var dark=t!=='light';document.documentElement.classList.toggle('dark',dark);})();`}
         </Script>
-        <div className="site-shell min-h-screen flex flex-col overflow-visible">
-          <Wallpaper />
+        <SiteWallpaper />
+        <div className="min-h-screen flex flex-col">
           <Header lang={lang} />
-          <main className="flex-1 overflow-visible">{children}</main>
+          <main className="flex-1">{children}</main>
           <Footer lang={lang} />
         </div>
       </body>

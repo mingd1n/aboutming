@@ -42,8 +42,8 @@ export const site = {
     {
       id: 'instagram',
       label: 'Instagram',
-      href: 'https://www.instagram.com/minslens_?igsi=eW9ndDl2Nm9hZXEy',
-      note: { zh: 'minslens_（摄影）', en: 'minslens_ (photography)' },
+      href: 'https://www.instagram.com/mingslens_?igsi=eW9ndDl2Nm9hZXEy',
+      note: { zh: 'mingslens_（摄影）', en: 'mingslens_ (photography)' },
     },
     {
       id: 'tiktok',

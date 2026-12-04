@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{pageTitle}}</title>
+  <link rel="icon" href="/favicon.svg" />
+  <meta name="description" content="{{description}}" />
+  <link rel="alternate" hreflang="{{otherLang}}" href="/{{otherLang}}" />
+  <link rel="stylesheet" href="/media/wallpaper/home.css" />
+  <link rel="stylesheet" href="/media/wallpaper/avatar-portrait.css" />
+  <link rel="stylesheet" href="/media/wallpaper/avatar-typography.css" />
+</head>
+<body id="{{bodyId}}">
+  <canvas id="bg-canvas"></canvas>
+  <canvas id="particle-canvas"></canvas>
+  <div id="left-scrim"></div>
+
+  <!-- Minimal Top Bar -->
+  <div class="top-bar-left px-shadow">
+    <span class="led-sq"></span>
+    <span>GZ × MING</span>
+    <span style="opacity:0.45;">|</span>
+    <span id="fps-badge">LIVE</span>
+  </div>
+
+  <div class="top-bar-right">
+    <a class="px-top-btn" href="/{{otherLang}}" hreflang="{{otherLang}}" aria-label="{{languageAction}}">{{languageLabel}}</a>
+    <button id="btn-theme" class="px-top-btn active" type="button">{{toDay}}</button>
+    <button id="btn-toggle-dock" class="px-top-btn" type="button" aria-label="{{settings}}" hidden><span aria-hidden="true">⚙</span><span class="settings-label">{{settingsLabel}}</span></button>
+  </div>
+
+  <!-- Mid-Left Direct Pixel Typography (Profile removed from top — pure 我在做 & 我的兴趣!) -->
+  <main id="pixel-hud" aria-label="{{pursuitsLabel}}">
+    <section class="px-block">
+      <div class="px-kicker px-shadow">{{pursuitsHeading}}</div>
+      <div class="px-links-row">{{pursuits}}</div>
+    </section>
+
+    <hr class="px-divider" />
+
+    <section class="px-block">
+      <div class="px-kicker px-shadow">{{interestsHeading}}</div>
+      <div class="px-links-row">{{interests}}</div>
+    </section>
+  </main>
+
+  <!-- Compact Bottom Photography Strip -->
+  <section id="photo-strip" aria-label="{{photoLabel}}">
+    <div class="photo-strip-label px-shadow">
+      <span class="led-sq"></span>
+      <span>{{photoHeading}}</span>
+    </div>
+    <div id="photo-strip-row" class="photo-strip-row">{{photos}}</div>
+  </section>
+
+  <!-- Bottom-Right Identity & Contact Trigger placed right beside the Pixel Boy -->
+  <div id="boy-identity-cluster">
+    <div class="boy-meta-side">
+      <h1 id="boy-name-trigger" class="boy-name px-shadow" data-echo="{{name}}" title="{{portraitTitle}}"><button class="name-action" type="button">{{name}}</button></h1>
+      <p class="boy-sub px-shadow">{{shortLocation}}</p>
+      <p class="boy-tagline px-shadow">{{tagline}}</p>
+      <div class="boy-actions">
+        <a class="boy-gh-link px-shadow" href="{{github}}" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <button id="boy-contact-trigger" class="boy-contact-btn" type="button">{{contact}}</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clickable Hotspot over Bottom-Right Pixel Boy -->
+  <div id="boy-hotspot-frame" hidden>
+    <button id="boy-hotspot" type="button" aria-label="{{portraitLabel}}"></button>
+    <span class="hover-hint" aria-hidden="true">{{portraitHint}}</span>
+  </div>
+
+  <!-- Expanded & Left-Shifted My Mind Floating Bubbles -->
+  <section id="mind-stream-zone" aria-label="{{mindHeading}}">
+    <button id="mind-trigger" type="button" aria-expanded="false" aria-controls="mind-drawer" class="mind-sky-trigger" title="{{mindTitle}}">
+      <span class="led-sq"></span>
+      <span>{{mindHeading}}</span>
+      <span id="mind-count" style="opacity:0.85;">{{thoughtCount}}</span>
+    </button>
+    <div id="mind-bubbles-stage"></div>
+  </section>
+
+  <!-- My Mind Right Drawer -->
+  <div id="mind-backdrop"></div>
+  <aside id="mind-drawer" inert aria-label="{{mindList}}">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span class="led-sq"></span>
+        <span style="font-size:13px;letter-spacing:0.14em;">{{mindHeading}}</span>
+      </div>
+      <button id="btn-close-drawer" class="action-btn">{{collapse}}</button>
+    </div>
+    <div id="drawer-list" class="drawer-list"></div>
+  </aside>
+
+  <!-- Collapsible Shader Control Dock -->
+  <div id="control-dock" class="dock-hidden" hidden>
+    <div class="dock-row">
+      <div class="mode-group">
+        <button class="mode-btn active" data-mode="0">{{modeCrt}}</button>
+        <button class="mode-btn" data-mode="1">{{modeBayer}}</button>
+        <button class="mode-btn" data-mode="2">{{modeMatrix}}</button>
+        <button class="mode-btn" data-mode="3">{{modeOriginal}}</button>
+      </div>
+      <div style="display:flex;gap:5px;">
+        <button id="btn-face" class="action-btn on">{{spriteOn}}</button>
+        <button id="btn-pause" class="action-btn">{{pause}}</button>
+        <button id="btn-reset" class="action-btn">{{reset}}</button>
+      </div>
+    </div>
+    <div class="sliders-grid">
+      <label class="slider-label">
+        <div class="slider-head"><span>{{pixelSize}}</span><span id="val-pixel">2.0px</span></div>
+        <input id="sl-pixel" type="range" min="1.5" max="4.5" step="0.1" value="2.0" />
+      </label>
+      <label class="slider-label">
+        <div class="slider-head"><span>{{saturation}}</span><span id="val-sat">1.50×</span></div>
+        <input id="sl-sat" type="range" min="0.8" max="2.2" step="0.02" value="1.50" />
+      </label>
+      <label class="slider-label">
+        <div class="slider-head"><span>{{redAccent}}</span><span id="val-red">2.40×</span></div>
+        <input id="sl-red" class="red-slider" type="range" min="0" max="3.0" step="0.05" value="2.40" />
+      </label>
+      <label class="slider-label">
+        <div class="slider-head"><span>{{motion}}</span><span id="val-motion">1.35×</span></div>
+        <input id="sl-motion" type="range" min="0" max="2.2" step="0.05" value="1.35" />
+      </label>
+    </div>
+    <div class="config-actions">
+      <button id="save-config" class="action-btn" type="button">{{save}}</button>
+      <span id="config-status" role="status"></span>
+    </div>
+  </div>
+
+  <div class="avatar-scene" aria-hidden="true">
+    <div class="avatar-scene__backdrop"></div>
+    <canvas class="avatar-scene__shards"></canvas>
+    <canvas class="avatar-scene__face"></canvas>
+  </div>
+  <!-- CRT contact panel, shared with the still fallback -->
+
+  <div id="contact-modal" inert role="dialog" aria-modal="true" aria-label="{{contactLabel}}">
+    <canvas id="contact-canvas"></canvas>
+
+    <div id="crt-hud-top" class="crt-hud-top">
+      <span id="crt-top-name">{{cardName}}</span>
+      <div class="crt-hud-actions">
+        <button id="btn-crt-theme" class="crt-modal-btn" type="button">{{theme}}</button>
+        <button id="btn-crt-palette" class="crt-modal-btn" type="button">{{paletteDefault}}</button>
+        <button id="btn-crt-replay" class="crt-modal-btn" type="button">{{replay}}</button>
+        <button id="btn-crt-close" class="crt-modal-btn" type="button">{{close}}</button>
+      </div>
+    </div>
+
+    <div id="crt-left-title" class="crt-left-title">
+      <h2 id="crt-big-name" class="crt-big-name">{{cardName}}</h2>
+      <div class="crt-sub-row">
+        <span class="crt-location">{{cardLocation}}</span>
+        <span class="crt-year">@2026</span>
+      </div>
+    </div>
+
+    <div id="crt-right-info" class="crt-right-info">
+      <p class="crt-bio">
+        {{cardBio}}<br/>
+        {{tagline}}<br/>
+        WEB3 / AI DEV / CONTENT / CROSS-BORDER / TRAVEL
+      </p>
+      <div class="crt-contact-list">
+        <button class="crt-contact-item" type="button" data-copy="{{email}}">
+          <span class="k">EMAIL</span>
+          <span>{{email}}</span>
+        </button>
+        <button class="crt-contact-item" type="button" data-copy="{{wechat}}">
+          <span class="k">WECHAT</span>
+          <span>{{wechat}}</span>
+        </button>
+        <a class="crt-contact-item" href="{{github}}" target="_blank" rel="noreferrer">
+          <span class="k">GitHub</span>
+          <span>github.com/mingd1n ↗</span>
+        </a>
+        <a class="crt-contact-item" href="{{instagram}}" target="_blank" rel="noreferrer">
+          <span class="k">INSTAGRAM</span>
+          <span>@mingslens_ ↗</span>
+        </a>
+        <a class="crt-contact-item" href="https://xhslink.cn/m/2pCoILjWruf" target="_blank" rel="noreferrer">
+          <span class="k">{{xiaohongshu}}</span>
+          <span>@火星派ai / @哇哈哈哈哈 ↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div id="crt-bottom-hint" class="crt-bottom-hint">
+      {{cardHint}}
+    </div>
+  </div>
+
+  <script id="home-data" type="application/json">{{clientData}}</script>
+  <script src="/media/wallpaper/skyline.js" defer></script>
+  <script src="/media/wallpaper/avatar-pixels.js" defer></script>
+  <script src="/media/wallpaper/avatar-portrait.js" defer></script>
+  <script src="/media/wallpaper/home.js" defer></script>
+</body>
+</html>

@@ -6,13 +6,12 @@ import { t, type Lang } from '@/lib/i18n';
 import ThemeToggle from './ThemeToggle';
 
 export default function Header({ lang }: { lang: Lang }) {
-  const pathname = usePathname();
+  const pathname = usePathname() || `/${lang}`;
   const other: Lang = lang === 'zh' ? 'en' : 'zh';
   const switchLabel = lang === 'zh' ? 'EN' : '中';
 
-  // 保留当前路径，只换语言前缀：/zh/career/web3 → /en/career/web3
   const switched = (() => {
-    const parts = (pathname || `/${lang}`).split('/');
+    const parts = pathname.split('/');
     if (parts[1] === 'zh' || parts[1] === 'en') {
       parts[1] = other;
       return parts.join('/') || `/${other}`;
@@ -20,28 +19,49 @@ export default function Header({ lang }: { lang: Lang }) {
     return `/${other}`;
   })();
 
-  return (
-    <header className="site-header fixed top-0 inset-x-0 z-40 flex items-center justify-between px-6 md:px-10 py-3.5 pointer-events-none">
-      <Link
-        href={`/${lang}`}
-        className="interactive-control pointer-events-auto flex flex-col leading-none gap-1.5 group"
-      >
-        <span className="text-[13px] tracking-[0.22em] font-semibold text-fg">
-          MING / AXEL
-        </span>
-        <span className="text-[9px] tracking-[0.3em] text-muted">{t(lang, 'header.role')}</span>
-      </Link>
+  const isCareer = pathname.startsWith(`/${lang}/career`);
+  const isWorld = pathname.startsWith(`/${lang}/world`);
 
-      <div className="pointer-events-auto flex items-center gap-2 text-[13px]">
-        <Link
-          href={switched}
-          className="interactive-control header-control text-fg/80 tracking-[0.14em]"
-          aria-label={other === 'en' ? 'Switch to English' : '切换到中文'}
-          hrefLang={other}
-        >
-          {switchLabel}
-        </Link>
-        <ThemeToggle lang={lang} />
+  return (
+    <header
+      className="fixed top-0 inset-x-0 z-40 border-b border-line backdrop-blur-md"
+      style={{ backgroundColor: 'var(--header-bg)' }}
+    >
+      <div className="w-full px-5 md:px-8 h-14 flex items-center justify-between gap-4">
+        <a href={`/${lang}`} className="flex items-center gap-2.5 group">
+          <span className="hw-led" aria-hidden />
+          <span className="text-sm font-semibold tracking-[0.22em] text-fg group-hover:text-accent transition-colors">
+            MING
+          </span>
+        </a>
+
+        <nav className="flex items-center gap-2 sm:gap-3 text-xs">
+          <Link
+            href={`/${lang}/career`}
+            className={`px-2 py-1 transition-colors ${
+              isCareer ? 'text-accent font-medium' : 'text-muted hover:text-fg'
+            }`}
+          >
+            {t(lang, 'nav.build')}
+          </Link>
+          <Link
+            href={`/${lang}/world`}
+            className={`px-2 py-1 transition-colors ${
+              isWorld ? 'text-accent font-medium' : 'text-muted hover:text-fg'
+            }`}
+          >
+            {t(lang, 'nav.world')}
+          </Link>
+          <Link
+            href={switched}
+            className="hw-btn h-8 px-2.5 text-xs font-mono"
+            aria-label={other === 'en' ? 'Switch to English' : '切换到中文'}
+            hrefLang={other}
+          >
+            {switchLabel}
+          </Link>
+          <ThemeToggle lang={lang} />
+        </nav>
       </div>
     </header>
   );

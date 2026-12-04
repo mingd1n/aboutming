@@ -20,12 +20,18 @@ export type Note = {
   content: string;
 };
 
+export type MindEntry = {
+  id: string;
+  title: string;
+  date: string | null;
+  body: string;
+};
+
 export type DirectionSets = Record<
   string,
   { resume: string[]; learning: string[]; output: string[] }
 >;
 
-/** 各方向 Tab 内「未创建」占位（悬空链接标签） */
 export type DirectionDangling = Record<
   string,
   { resume: string[]; learning: string[]; output: string[] }
@@ -36,18 +42,19 @@ const data = generated as {
   notes: Note[];
   directions: DirectionSets;
   directionDangling?: DirectionDangling;
+  mindEntries?: MindEntry[];
 };
 
 export const notes: Note[] = data.notes;
 export const directionSets: DirectionSets = data.directions;
 export const directionDangling: DirectionDangling = data.directionDangling ?? {};
+export const mindEntries: MindEntry[] = data.mindEntries ?? [];
 export const generatedAt: string = data.generatedAt;
 
 export function noteBySlug(slug: string): Note | undefined {
   return notes.find((n) => n.slug === slug);
 }
 
-/** 某方向的非 hub 笔记（按 tab） */
 export function notesForDirection(dirId: string, tab: NoteTab): Note[] {
   const set = directionSets[dirId];
   if (!set || !tab) return [];
@@ -61,16 +68,9 @@ const oldThoughtIndexes = new Set(
   ['播客', '文章', '思维', '学习', '学习方法', '英语'].map((title) => `学习思考/${title}`),
 );
 
-export function legacyNotePath(note: Note): '/learn' | '/world#goals' | undefined {
-  if (oldThoughtIndexes.has(note.slug)) return '/learn';
-  if (note.category === 'plan') return '/world#goals';
-}
-
-export function thoughtNotes(): Note[] {
-  return notes
-    .filter((note) => note.category === 'learn' && !note.isHub && !note.isEmpty && !legacyNotePath(note))
-    .sort((a, b) => (b.createdAt ?? b.date ?? '').localeCompare(a.createdAt ?? a.date ?? '')
-      || a.slug.localeCompare(b.slug));
+export function legacyNotePath(note: Note): '/mind' | '/world' | undefined {
+  if (oldThoughtIndexes.has(note.slug)) return '/mind';
+  if (note.category === 'plan') return '/world';
 }
 
 export function notePath(lang: string, slug: string): string {

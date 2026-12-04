@@ -1,55 +1,48 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import type { Lang } from '@/lib/i18n';
 import { t } from '@/lib/i18n';
 import { site } from '@/data/site';
 
 export default function Footer({ lang }: { lang: Lang }) {
-  return (
-    <footer className="px-6 md:px-10 py-10 flex flex-col md:flex-row md:items-end justify-between gap-8 border-t border-line/60">
-      <div className="flex flex-col gap-1.5 leading-none">
-        <span className="text-[12px] tracking-[0.22em] font-semibold text-fg">
-          MING / AXEL
-        </span>
-        <span className="text-[9px] tracking-[0.3em] text-muted">
-          {t(lang, 'footer.loc')}
-        </span>
-      </div>
+  const pathname = usePathname() || `/${lang}`;
+  const isHome = pathname === `/${lang}` || pathname === `/${lang}/`;
+  const github = site.social.find((s) => s.id === 'github');
 
-      <div className="flex flex-col gap-4 md:items-end">
-        <Link
-          href={`/${lang}/contact`}
-          className="interactive-control footer-contact text-[12px] tracking-[0.2em] text-fg/80"
-        >
-          {t(lang, 'footer.contact')} →
+  return (
+    <footer className={`border-t border-line ${isHome ? 'lg:pr-[280px] xl:pr-[300px]' : ''}`}>
+      <div className="w-full px-5 md:px-8 py-7 flex flex-wrap items-center justify-between gap-6">
+        <Link href={`/${lang}`} className="flex items-center gap-2 text-xs font-semibold tracking-[0.22em] text-fg">
+          <span className="hw-led" aria-hidden />
+          MING
         </Link>
-        <nav className="flex flex-wrap gap-x-5 gap-y-2 text-[11px] tracking-[0.12em]">
-          {site.social.map((s) => {
-            if (s.href) {
-              return (
-                <a
-                  key={s.id}
-                  href={s.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="text-muted hover:text-fg hover:-translate-y-0.5 transition-all duration-500"
-                >
-                  {s.label}
-                </a>
-              );
-            }
-            return (
-              <span key={s.id} className="text-muted">
-                {s.label}
-              </span>
-            );
-          })}
+
+        <div className="flex flex-wrap items-center gap-4 text-xs">
+          {github?.href ? (
+            <a
+              href={github.href}
+              target="_blank"
+              rel="noreferrer"
+              className="text-muted hover:text-accent transition-colors font-mono"
+            >
+              GitHub
+            </a>
+          ) : null}
           <a
             href={`mailto:${site.email}`}
-            className="text-muted hover:text-fg transition-colors"
+            className="text-muted hover:text-accent transition-colors font-mono"
           >
             Email
           </a>
-        </nav>
+          <Link
+            href={`/${lang}/contact`}
+            className="hw-btn px-3.5 py-1.5 text-xs font-mono"
+          >
+            {t(lang, 'footer.contact')} →
+          </Link>
+        </div>
       </div>
     </footer>
   );
